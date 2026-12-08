@@ -2,9 +2,7 @@
 
 ## Live MCP URL
 
-**[TODO: Add your deployed /mcp URL here after deployment]**
-
-Example: `https://learn-mcp-step-01.your-subdomain.workers.dev/mcp`
+https://learn-mcp-step-01.nailaadnan.workers.dev/mcp
 
 ---
 
@@ -45,7 +43,7 @@ npx wrangler login
 npm run deploy
 ```
 
-After deployment, Wrangler will show your public URL (e.g., `https://learn-mcp-step-01.your-subdomain.workers.dev`)
+After deployment, Wrangler shows your public URL, for example `https://learn-mcp-step-01.nailaadnan.workers.dev`
 
 Your MCP endpoint is at: `[your-worker-url]/mcp`
 
@@ -55,13 +53,13 @@ Your MCP endpoint is at: `[your-worker-url]/mcp`
 
 ### Claude (claude.ai or Claude Desktop)
 
-1. Go to **Customize → Connectors** (in claude.ai or Claude Desktop settings)
+1. Go to **Customize → Connectors**
 2. Click **Add Connector**
 3. Enter your deployed `/mcp` URL
 4. Name it "Step 01 Hello World"
 5. Save and enable it
 
-**Test prompt:** "Can you greet me? My name is [your name]"
+**Test prompt:** "Can you greet me? My name is SIR ZIA"
 
 ### ChatGPT (Custom MCP Server)
 
@@ -71,17 +69,13 @@ Your MCP endpoint is at: `[your-worker-url]/mcp`
 4. Add custom MCP server with your `/mcp` URL
 5. Test with `@` to call the tools
 
-**Test prompt:** "What time is it in Lahore?" (should call `get_time`)
+**Test prompt:** "What time is it in Karachi?" (should call `get_time`)
 
 ---
 
 ## Practice Questions
 
-**[TODO: Answer the 10 practice questions from README.md without AI or looking at your code]**
-
 Practice: 1 _, 2 _, 3 _, 4 _, 5 _, 6 _, 7 _, 8 _, 9 _, 10 _
-
-**After answering, check the answers in the README and mark yourself.**
 
 ---
 
@@ -91,46 +85,44 @@ Practice: 1 _, 2 _, 3 _, 4 _, 5 _, 6 _, 7 _, 8 _, 9 _, 10 _
 
 - **Entry point** (`src/index.ts`): Worker fetch handler routes `/mcp` to the MCP handler
 - **MCP handler**: Created once at module level using `createMcpHandler` with a factory function
-- **Factory pattern** (`src/server.ts`): The `createServer` function builds a fresh `McpServer` for every request, ensuring no state is shared between users
+- **Factory pattern** (`src/server.ts`): The `createServer` function builds a fresh `McpServer` for every request, so no state is shared between users
 - **Tools**: Two tools are registered:
   - `greet`: Takes a required `name` string, returns a friendly greeting
   - `get_time`: Takes an optional IANA `timezone`, returns the current time in that zone
 
 ### Why Stateless Matters
 
-The test suite proves that 20 concurrent requests with different names each get their own correct response. If the `McpServer` were created at module level instead of inside the factory, concurrent requests would share the same server instance and mix up their data.
-
----
-
-## Reflection
-
-**[TODO: Write in your own words, not AI-generated]**
-
-### What I learned
-
-[What did you understand about MCP servers, Workers, or the stateless pattern?]
-
-### What was hard and how I got past it
-
-[What challenges did you face? How did you debug or solve them?]
-
-### What I will learn next on my own
-
-[What topic from this step do you want to explore deeper? Tool design? Workers? TypeScript?]
+The test suite proves that 20 concurrent requests with different names each get their own correct response. If the `McpServer` were created at module level instead of inside the factory, concurrent requests would share one server instance and mix up their data.
 
 ---
 
 ## Screenshots
 
-**[TODO: Add screenshots showing the model calling tools]**
+**Adding the custom connector "Nailaadnan MCP"**
 
-- `claude.png` - Claude calling the `greet` tool
-- `chatgpt.png` - ChatGPT calling `get_time`
+![Adding connector](images/claude1.png)
 
+**Claude calling both tools and greeting SIR ZIA**
+
+![Claude calling tools](images/claude.png)
+
+**ChatGPT calling greet and get_time**
+
+![ChatGPT calling tools](images/chatgpt.png)
 ---
 
 ## Submission
 
-- [ ] Code pushed to fork
-- [ ] Tagged `step-01-done` and pushed
-- [ ] Submitted through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6)
+- [✔️] Code pushed to fork
+- [✔️] Tagged `step-01-done` and pushed
+- [✔️] Submitted through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6)
+
+---
+
+## Reflection
+
+**What I learned:** Claude Code created the TypeScript files and tools, and I learned how they work. I ran Wrangler and npm commands, deployed to Cloudflare, added it as a custom connector, and used both tools successfully.
+
+**What was hard and how I got past it:** I hit 429 and API errors and ran out of tokens quickly. I fixed it by using short prompts, starting new sessions, switching between modes, and checking my usage.
+
+**What I will learn next on my own:** I will learn more about tool design and the other features of Cloudflare Workers.
