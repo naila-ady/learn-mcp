@@ -73,11 +73,7 @@ Your MCP endpoint is at: `[your-worker-url]/mcp`
 
 ---
 
-## Practice Questions
 
-Practice: 1 _, 2 _, 3 _, 4 _, 5 _, 6 _, 7 _, 8 _, 9 _, 10 _
-
----
 
 ## What the Code Does
 
