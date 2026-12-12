@@ -1,0 +1,11 @@
+name = "learn-mcp-step-04"
+main = "src/index.ts"
+compatibility_date = "2026-12-12"
+
+[[kv_namespaces]]
+binding = "NOTES"
+# TODO: replace with the new learn-mcp-step-04-notes namespace id (do not use step-03's namespace)
+id = "REPLACE_WITH_STEP_04_NOTES_KV_ID"
+
+[observability]
+enabled = true
